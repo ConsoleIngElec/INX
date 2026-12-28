@@ -507,7 +507,7 @@
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
         "name": "CSI_DIFF",
-        "pcb_color": "rgb(255, 140, 0)",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.219,
         "via_diameter": 0.6,
@@ -524,7 +524,7 @@
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
         "name": "HDMI_DIFF",
-        "pcb_color": "rgb(0, 220, 80)",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.219,
         "via_diameter": 0.6,
@@ -541,9 +541,26 @@
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
         "name": "HYPERRAM",
-        "pcb_color": "rgb(255, 220, 0)",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.15,
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.125,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "IO_lent",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.1,
         "via_diameter": 0.45,
         "via_drill": 0.2,
         "wire_width": 6
@@ -558,7 +575,7 @@
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
         "name": "PWR",
-        "pcb_color": "rgb(255, 60, 60)",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.5,
         "via_diameter": 0.6,
@@ -659,6 +676,18 @@
       {
         "netclass": "HYPERRAM",
         "pattern": "HR*"
+      },
+      {
+        "netclass": "IO_lent",
+        "pattern": "IN_*"
+      },
+      {
+        "netclass": "IO_lent",
+        "pattern": "OUT_*"
+      },
+      {
+        "netclass": "IO_lent",
+        "pattern": "IO_S*"
       }
     ]
   },
