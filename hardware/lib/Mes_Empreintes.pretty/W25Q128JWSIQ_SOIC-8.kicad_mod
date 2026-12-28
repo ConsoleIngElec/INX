@@ -1,0 +1,266 @@
+(footprint "W25Q128JWSIQ_SOIC-8"
+	(version 20240108)
+	(generator "pcbnew")
+	(generator_version "8.0")
+	(layer "F.Cu")
+	(descr "SOIC-8 208 mil (5,23 x 5,23 mm, pas 1,27 mm) pour W25Q128JW, pastilles allongées pour soudage manuel ; cotes Winbond W25Q128JW rev G section 10.1")
+	(tags "SOIC 8 208mil W25Q128JW flash hand soldering")
+	(property "Reference" "REF**"
+		(at 0 -3.9 0)
+		(layer "F.SilkS")
+		(uuid "1b1b446e-f481-453c-a9ea-33b40abbb7cb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "W25Q128JWSIQ_SOIC-8"
+		(at 0 3.9 0)
+		(layer "F.Fab")
+		(uuid "2c8a0d7c-2688-434c-aa45-6778b9d862fb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Footprint" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "be96d924-b3bd-4f1c-b478-63b779533d2d")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "dcbc1f2a-2200-495e-885e-9bcacb5571b3")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "41bc2f92-c8c0-4613-ad6c-e0e2a1d261ee")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -2.6 -2.8)
+		(end 2.6 -2.8)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "16bfe143-a802-4ee0-9b70-5785f3743473")
+	)
+	(fp_line
+		(start -2.6 2.8)
+		(end 2.6 2.8)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6f35160b-6673-4285-bb28-ac625ce54b25")
+	)
+	(fp_circle
+		(center -3.85 -3.25)
+		(end -3.65 -3.25)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill solid)
+		(layer "F.SilkS")
+		(uuid "9a8de530-9d71-4963-acab-3e38807df7ee")
+	)
+	(fp_line
+		(start -5.15 -2.94)
+		(end 5.15 -2.94)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "e819dfc0-dbc2-49a1-bba0-bdaa8bfb081c")
+	)
+	(fp_line
+		(start -5.15 2.94)
+		(end -5.15 -2.94)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "36494f78-36ce-4b18-a5ad-22aab6c90ad7")
+	)
+	(fp_line
+		(start 5.15 -2.94)
+		(end 5.15 2.94)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f7821fd3-916f-44d4-b6a0-c186c1cd181d")
+	)
+	(fp_line
+		(start 5.15 2.94)
+		(end -5.15 2.94)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "fd4a2ea2-7e74-4e13-8c40-ec3424126278")
+	)
+	(fp_line
+		(start -2.615 -1.615)
+		(end -1.615 -2.615)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "f66e6d63-1934-488b-990c-466f7851064d")
+	)
+	(fp_line
+		(start -2.615 2.615)
+		(end -2.615 -1.615)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "f6b75e33-cb9d-4335-9fe9-f5483fd8557c")
+	)
+	(fp_line
+		(start -1.615 -2.615)
+		(end 2.615 -2.615)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "09265b20-8b7e-4e5d-b81a-9f179af0739c")
+	)
+	(fp_line
+		(start 2.615 -2.615)
+		(end 2.615 2.615)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "a1b37a54-90b5-4534-9e6e-464e9c9d4715")
+	)
+	(fp_line
+		(start 2.615 2.615)
+		(end -2.615 2.615)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "7fda8022-604b-478a-9ea3-a2cea5b6835c")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "06310312-5c82-416b-9c13-6253fce76172")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -3.85 -1.905)
+		(size 2.1 0.6)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "7851a26b-efe2-4c6f-bcb4-9822bc11ae5c")
+	)
+	(pad "2" smd roundrect
+		(at -3.85 -0.635)
+		(size 2.1 0.6)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "5970df00-5786-4755-b667-6a5ee8418087")
+	)
+	(pad "3" smd roundrect
+		(at -3.85 0.635)
+		(size 2.1 0.6)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "bde436fc-7868-42bd-bb72-80cc46e51e68")
+	)
+	(pad "4" smd roundrect
+		(at -3.85 1.905)
+		(size 2.1 0.6)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "c0dcdcce-8503-4c22-aa12-ddc25f088cbe")
+	)
+	(pad "5" smd roundrect
+		(at 3.85 1.905)
+		(size 2.1 0.6)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "e0ceb16b-7225-4b7a-9cad-52dd1cf320ac")
+	)
+	(pad "6" smd roundrect
+		(at 3.85 0.635)
+		(size 2.1 0.6)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "b3f61ec2-2a2e-4ed9-9bd2-ede76174a95f")
+	)
+	(pad "7" smd roundrect
+		(at 3.85 -0.635)
+		(size 2.1 0.6)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "ccbb6cd6-a32f-4820-a264-e2c834f14b5a")
+	)
+	(pad "8" smd roundrect
+		(at 3.85 -1.905)
+		(size 2.1 0.6)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "b0045f09-4db0-4059-95d4-19b427978c84")
+	)
+	(model "${KIPRJMOD}/../../lib/3dmodels/W25Q128JWSIQ_SOIC-8.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

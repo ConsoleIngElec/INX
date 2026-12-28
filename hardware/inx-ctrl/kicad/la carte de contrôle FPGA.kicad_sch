@@ -1,0 +1,169 @@
+(kicad_sch
+	(version 20231120)
+	(generator "eeschema")
+	(generator_version "8.0")
+	(uuid "6f3dfc3b-feaa-4043-b73a-6a1a39bdcfa2")
+	(paper "A4")
+	(title_block
+		(title "la carte de contrôle FPGA")
+		(date "13/10/2026")
+		(rev "Version 1.0")
+		(company "Université de Strasbourg")
+		(comment 1 "Ingénieur FPGA")
+		(comment 2 " Conçu par Consolé MBOUBA ")
+	)
+	(lib_symbols)
+	(sheet
+		(at 151.13 21.59)
+		(size 123.19 53.34)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "7c7b23f5-8d12-40c3-86e1-0bddaae45f19")
+		(property "Sheetname" "FPGA"
+			(at 208.28 20.32 0)
+			(effects
+				(font
+					(size 4 4)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "FPGA.kicad_sch"
+			(at 176.53 77.47 0)
+			(effects
+				(font
+					(size 4 4)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "la carte de contrôle FPGA"
+				(path "/6f3dfc3b-feaa-4043-b73a-6a1a39bdcfa2"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 20.32 21.59)
+		(size 120.65 53.34)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "a9c1b6f7-bfa2-46f5-87f9-963eda80d3cf")
+		(property "Sheetname" "Alimentation"
+			(at 59.69 20.32 0)
+			(effects
+				(font
+					(size 4 4)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Alimentation.kicad_sch"
+			(at 34.29 78.74 0)
+			(effects
+				(font
+					(size 4 4)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "la carte de contrôle FPGA"
+				(path "/6f3dfc3b-feaa-4043-b73a-6a1a39bdcfa2"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 149.86 102.87)
+		(size 125.73 49.53)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "c1904061-ada9-43ff-a4bd-9ad37e6b7144")
+		(property "Sheetname" "Connecteurs_voyants"
+			(at 181.61 101.6 0)
+			(effects
+				(font
+					(size 4 4)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Connecteurs_voyants.kicad_sch"
+			(at 153.67 154.94 0)
+			(effects
+				(font
+					(size 4 4)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "la carte de contrôle FPGA"
+				(path "/6f3dfc3b-feaa-4043-b73a-6a1a39bdcfa2"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 20.32 102.87)
+		(size 120.65 49.53)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "fca69555-4c47-47ee-ba9f-644936ac1990")
+		(property "Sheetname" "Memoire_HDMI"
+			(at 49.53 100.33 0)
+			(effects
+				(font
+					(size 4 4)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Memoire_HDMI.kicad_sch"
+			(at 31.75 154.94 0)
+			(effects
+				(font
+					(size 4 4)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "la carte de contrôle FPGA"
+				(path "/6f3dfc3b-feaa-4043-b73a-6a1a39bdcfa2"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

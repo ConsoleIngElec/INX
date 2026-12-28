@@ -1,0 +1,47 @@
+# --- KiCad : fichiers temporaires et regenerables
+*-backups/
+*.lck
+_autosave-*
+\#auto_saved_files#
+fp-info-cache
+*.kicad_prl
+*.kicad_sch-bak
+*.bak
+*.net
+DRC.rpt
+ERC.rpt
+*_BOM.csv
+# --- Freerouting
+*.dsn
+*.ses
+*.rules
+freerouting*.log
+# --- Sorties de fabrication (publiees dans les Releases GitHub, pas dans le code)
+**/fab/
+**/gerbers/
+# --- Documents AMD (droits d'auteur) : liens dans le README
+docs/references_amd/
+# --- Vivado : on ne garde que les sources et le script Tcl
+*.jou
+*.log
+*.str
+.Xil/
+fpga/build/
+*.cache/
+*.hw/
+*.runs/
+*.sim/
+*.ip_user_files/
+*.gen/
+*.srcs/
+*.xpr
+# --- Simulation
+work/
+*.ghw
+*.vcd
+*.wdb
+# --- Claude Code : reglages prives
+.claude/settings.local.json
+# --- Systeme
+Thumbs.db
+desktop.ini

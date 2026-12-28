@@ -1,0 +1,32 @@
+(version 1)
+
+(rule "Sortie_BGA_U1"
+  (condition "A.intersectsCourtyard('U1')")
+  (constraint clearance (min 0.1mm))
+  (constraint track_width (min 0.1mm)))
+
+
+(rule "HS_BGA_U1"
+  (condition "(A.NetClass == 'CSI_DIFF' || A.NetClass == 'HDMI_DIFF') && A.intersectsCourtyard('U1')")
+  (constraint clearance (min 0.15mm)))
+
+
+(rule "BGA_U1_pistes"
+  (condition "A.Type == 'Track' && A.intersectsCourtyard('U1')")
+  (constraint clearance (min 0.15mm)))
+
+(rule "BGA_U1_signaux_lents"
+  (condition "A.Type == 'Track' && A.intersectsCourtyard('U1') && (A.NetName == '/FPGA/TMS' || A.NetName == '/FPGA/TCK' || A.NetName == '/FPGA/TDO' || A.NetName == '/FPGA/TDI' || A.NetName == 'Net-(U1B-PROGRAM_B_0)' || A.NetName == 'Net-(U1B-INIT_B_0)' || A.NetName == 'Net-(U1B-DONE_0)' || A.NetName == 'Net-(U1B-CCLK_0)' || A.NetName == '/FPGA/CLK_27M' || A.NetName == 'Net-(U1C-IO_L3P_T0_DQS_PUDC_B_14)' || A.NetName == '/FPGA/FLASH_D2' || A.NetName == '/FPGA/FLASH_D3')")
+  (constraint clearance (min 0.125mm)))
+
+(rule "BGA_U1_signaux_lents"
+  (condition "A.Type == 'Track' && A.intersectsCourtyard('U1') && (A.NetName == '/FPGA/TMS' || A.NetName == '/FPGA/TCK' || A.NetName == '/FPGA/TDO' || A.NetName == '/FPGA/TDI' || A.NetName == 'Net-(U1B-PROGRAM_B_0)' || A.NetName == 'Net-(U1B-INIT_B_0)' || A.NetName == 'Net-(U1B-DONE_0)' || A.NetName == 'Net-(U1B-CCLK_0)' || A.NetName == '/FPGA/CLK_27M' || A.NetName == 'Net-(U1C-IO_L3P_T0_DQS_PUDC_B_14)' || A.NetName == '/FPGA/FLASH_D2' || A.NetName == '/FPGA/FLASH_D3' || A.NetName == '/FPGA/CSI_D1_LP_P' || A.NetName == '/FPGA/CSI_D1_LP_N' || A.NetName == '/FPGA/CSI_D0_LP_P' || A.NetName == '/FPGA/CSI_D0_LP_N' || A.NetName == '/FPGA/CSI_CLK_LP_P' || A.NetName == '/FPGA/CSI_CLK_LP_N')")
+  (constraint clearance (min 0.125mm)))
+
+(rule "BGA_U1_signaux_lents"
+  (condition "A.Type == 'Track' && A.intersectsCourtyard('U1') && (A.NetName == '/FPGA/TMS' || A.NetName == '/FPGA/TCK' || A.NetName == '/FPGA/TDO' || A.NetName == '/FPGA/TDI' || A.NetName == 'Net-(U1B-PROGRAM_B_0)' || A.NetName == 'Net-(U1B-INIT_B_0)' || A.NetName == 'Net-(U1B-DONE_0)' || A.NetName == 'Net-(U1B-CCLK_0)' || A.NetName == '/FPGA/CLK_27M' || A.NetName == 'Net-(U1C-IO_L3P_T0_DQS_PUDC_B_14)' || A.NetName == '/FPGA/FLASH_D0' || A.NetName == '/FPGA/FLASH_D1' || A.NetName == '/FPGA/FLASH_D2' || A.NetName == '/FPGA/FLASH_D3' || A.NetName == '/FPGA/FLASH_CS_N' || A.NetName == '/FPGA/CSI_D1_LP_P' || A.NetName == '/FPGA/CSI_D1_LP_N' || A.NetName == '/FPGA/CSI_D0_LP_P' || A.NetName == '/FPGA/CSI_D0_LP_N' || A.NetName == '/FPGA/CSI_CLK_LP_P' || A.NetName == '/FPGA/CSI_CLK_LP_N')")
+  (constraint clearance (min 0.125mm)))
+
+(rule "BGA_U1_signaux_lents"
+  (condition "A.Type == 'Track' && A.intersectsCourtyard('U1') && (A.NetName == '/FPGA/TMS' || A.NetName == '/FPGA/TCK' || A.NetName == '/FPGA/TDO' || A.NetName == '/FPGA/TDI' || A.NetName == 'Net-(U1B-PROGRAM_B_0)' || A.NetName == 'Net-(U1B-INIT_B_0)' || A.NetName == 'Net-(U1B-DONE_0)' || A.NetName == 'Net-(U1B-CCLK_0)' || A.NetName == '/FPGA/CLK_27M' || A.NetName == 'Net-(U1C-IO_L3P_T0_DQS_PUDC_B_14)' || A.NetName == '/FPGA/FLASH_D0' || A.NetName == '/FPGA/FLASH_D1' || A.NetName == '/FPGA/FLASH_D2' || A.NetName == '/FPGA/FLASH_D3' || A.NetName == '/FPGA/FLASH_CS_N' || A.NetName == '/FPGA/CSI_D1_LP_P' || A.NetName == '/FPGA/CSI_D1_LP_N' || A.NetName == '/FPGA/CSI_D0_LP_P' || A.NetName == '/FPGA/CSI_D0_LP_N' || A.NetName == '/FPGA/CSI_CLK_LP_P' || A.NetName == '/FPGA/CSI_CLK_LP_N' || A.NetName == '+1V8')")
+  (constraint clearance (min 0.125mm)))
