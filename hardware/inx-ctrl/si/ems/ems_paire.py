@@ -1,6 +1,7 @@
 """INX-CTRL - Étape 2 : simulation 3D (openEMS, FDTD) d'une paire différentielle HDMI.
 Excitation différentielle (+1 / -1) par ports localisés 50 ohm -> Sdd11, Sdd21, Scd21 et TDR.
-Cas : 'droite' (validation), 'seule' (piste seule), 'via' (changement de couche F.Cu -> B.Cu).
+Cas : 'droite' (validation), 'seule' (piste seule), 'via' (changement de couche F.Cu -> B.Cu),
+      'bosse' (ligne droite dont la piste N porte les 3 bosses du méandre de HDMI_CLK_N).
 Empilement JLC04161H-3313A (z = 0 en bas de B.Cu) ; sans vernis (comparaison Elmer « Bare »).
 Ports localisés d'épaisseur nulle en x (forme des tutoriels openEMS) : avec une épaisseur de 0,05 mm,
 openEMS v0.37.0 ne mesurait pas le courant des ports de sortie (Sdd21 faux de -6 dB)."""
@@ -20,6 +21,10 @@ p.add_argument('--tmax', type=float, default=0)   # ns, durée simulée maximale
 p.add_argument('--champ', type=int, default=1)  # 1 = enregistre les champs (E, courants) pour les figures 3D
 p.add_argument('--fmax', type=float, default=20e9)
 p.add_argument('--tr', type=float, default=60e-12)   # s, temps de montée du TDR (10-90 %)
+# méandre (cas 'bosse') : valeurs de meandre.py pour HDMI_CLK_N (A : hauteur d'axe à axe, c : chanfrein,
+# Lt : sommet, s : positions de début des bosses le long de la piste, en mm depuis x = -3)
+p.add_argument('--A', type=float, default=0.5040); p.add_argument('--c', type=float, default=0.10)
+p.add_argument('--Lt', type=float, default=0.60); p.add_argument('--s', default='0.40,3.80,5.393')
 a = p.parse_args()
 
 W, S, er = 0.219, 0.203, 4.1                             # PCB / JLC Capabilities (3313)
@@ -138,6 +143,29 @@ def construire(CSX, F):
                             ('H_In2_face_haute', zCore + 0.01), ('H_In2_face_basse', zIn2 - 0.01)):
                 h = CSX.AddDump(nom, dump_type=11, file_type=1, frequency=fd)
                 h.AddBox([-5, -3.5, zc], [5, 3.5, zc])
+    if a.cas == 'bosse':
+        # Même empilement et mêmes ports que 'droite'. L'empilement JLC est symétrique : une paire sur F.Cu
+        # au-dessus de In1 équivaut à la paire réelle sur B.Cu sous In2 (même H, même εr).
+        from shapely.geometry import LineString
+        cu.AddBox([-a.L/2, yP[0], zF], [a.L/2, yP[1], zTop], priority=10)
+        yc = (yN[0] + yN[1])/2; n = -1.0; c, A, Lt = a.c, a.A, a.Lt      # bosses vers -y : à l'opposé de P
+        pts = [(-a.L/2, yc)]
+        for s0 in sorted(float(v) for v in a.s.split(',')):
+            t0 = -3.0 + s0
+            for (tt, hh) in ((t0, 0), (t0 + c, c), (t0 + c, A - c), (t0 + 2*c, A), (t0 + Lt, A),
+                             (t0 + Lt + c, A - c), (t0 + Lt + c, c), (t0 + Lt + 2*c, 0)):
+                pts.append((tt, yc + n*hh))
+            xs += bords(t0 + c - W/2, t0 + c + W/2, d) + bords(t0 + Lt + c - W/2, t0 + Lt + c + W/2, d)
+        pts.append((a.L/2, yc)); ys += bords(yc - A - W/2, yc - A + W/2, d)
+        poly = LineString(pts).buffer(W/2, cap_style=2, join_style=2, mitre_limit=3.0)
+        xy = np.array(poly.exterior.coords[:-1]).T
+        cu.AddLinPoly(points=xy, norm_dir='z', elevation=zF, length=T, priority=10)
+        self_len = LineString(pts).length - a.L
+        print(f"méandre : longueur ajoutée sur N = {self_len:.4f} mm")
+        for k, (x0, sgn) in enumerate(((-a.L/2, 1), (a.L/2, 0))):
+            for j, ((y0, y1), s_) in enumerate(((yP, 1), (yN, -1))):
+                exc = s_ if x0 < 0 else 0
+                ports.append(F.AddLumpedPort(len(ports) + 1, Zport, [x0, y0, zP1], [x0, y1, zF], 'z', excite=exc, priority=20))
     if a.cas == 'seule':        # validation : piste seule (comparaison Hammerstad-Jensen / Elmer)
         y0, y1 = -W/2, W/2
         cu.AddBox([-a.L/2, y0, zF], [a.L/2, y1, zTop], priority=10)
@@ -148,7 +176,7 @@ def construire(CSX, F):
     return ports
 
 def simuler():
-    d = os.path.abspath(f'sim_{a.cas}' + (f'_d{a.decap}' if a.cas == 'via' else '') + f'_r{r}'); os.makedirs(d, exist_ok=True)
+    d = os.path.abspath(f'sim_{a.cas}' + (f'_d{a.decap}' if a.cas == 'via' else '') + (f'_Lt{a.Lt:g}' if a.cas == 'bosse' and a.Lt != 0.60 else '') + f'_r{r}'); os.makedirs(d, exist_ok=True)
     F = openEMS(NrTS=200000, EndCriteria=a.fin); F.SetGaussExcite(a.fmax/2, a.fmax/2)
     F.SetBoundaryCond(['PML_8', 'PML_8', 'PML_8', 'PML_8', 'PML_8', 'PML_8'])
     if a.tmax: F.SetMaxTime(a.tmax*1e-9)
