@@ -48,7 +48,7 @@ def tdr_ibis(f, S11, Zref=100.0):
     return t + tg[0] - passage(.5), Zref*(1 + r)/(1 - r)
 
 D = {k: np.load(os.path.join(EMS, f'sim_{k}_r1.0', 'sparam.npz')) for k in ('droite', 'bosse')}
-fig = plt.figure(figsize=(13, 10)); gs = fig.add_gridspec(3, 2, height_ratios=[3, 3, 1.35])
+fig = plt.figure(figsize=(13, 10)); gs = fig.add_gridspec(3, 2, height_ratios=[3, 3, 1.5])
 A = [[fig.add_subplot(gs[i, j]) for j in (0, 1)] for i in (0, 1)]; at = fig.add_subplot(gs[2, :]); at.axis('off')
 R = {}
 for k, c, lab in (('droite', 'k', 'ligne droite 20 mm (référence)'), ('bosse', 'tab:red', 'même ligne, 3 bosses sur N')):
@@ -79,6 +79,12 @@ A[1][0].set_xlim(0, 3); A[1][0].set_ylim(-1, 0.2); A[1][0].set_xlabel('f (GHz)')
 A[1][0].grid(alpha=0.4); A[1][0].legend(fontsize=8); A[1][0].set_title('Transmission différentielle', fontsize=10)
 A[1][1].set_xlim(0, 3); A[1][1].set_ylim(-60, 0); A[1][1].set_xlabel('f (GHz)'); A[1][1].set_ylabel('|Scd21| (dB)')
 A[1][1].grid(alpha=0.4); A[1][1].legend(fontsize=8, loc='lower right'); A[1][1].set_title('Retard ajouté par les bosses : simulation et formule', fontsize=10)
+# phrase de vérification : n'affirme que ce qui a été simulé
+v1 = 'sim_bosse_r1.0' in EQ and 'sim_bosse_r1.5' in EQ and abs(EQ['sim_bosse_r1.5'][1] - EQ['sim_bosse_r1.0'][1]) < 0.5
+v2 = 'sim_bosse_Lt1.2_r1.0' in EQ and abs(EQ['sim_bosse_Lt1.2_r1.0'][1] - EQ['sim_bosse_r1.0'][1]) < 1.5
+verif = ("Indépendant du maillage (×1,5 : écart < 0,5 ps). " if v1 else "Maillage ×1,5 : pas encore simulé. ") + \
+        ("Pas dû au couplage entre jambes (jambes écartées : même retard). Cause probable (à confirmer) : couplage P/N." if v2
+         else "Effet des jambes : pas encore simulé.")
 ok1 = 90 <= R['bosse']['zmin'] and R['bosse']['zmax'] <= 110; ok2 = max(ecart) < 1.0; ok = ok1 and ok2
 txt = (f"RÉSULTATS (openEMS v0.37.0, maillage ×1, sans vernis)\n"
        f"  • Front IBIS : ligne droite {R['droite']['zmin']:.1f}-{R['droite']['zmax']:.1f} Ω ; avec bosses {R['bosse']['zmin']:.1f}-{R['bosse']['zmax']:.1f} Ω "
@@ -93,7 +99,7 @@ txt = (f"RÉSULTATS (openEMS v0.37.0, maillage ×1, sans vernis)\n"
        f"CONCLUSION : {'RÉUSSI' if ok else 'ÉCHEC'} - "
        + ("les bosses ne changent pas l'impédance vue par le FPGA et ajoutent exactement le retard calculé ; sur la carte, ce retard compense P (pistes + boîtier)."
           if ok else ("impédance hors tolérance avec le front réel." if not ok1 else f"impédance OK, mais les bosses n'ajoutent que {EQ.get('sim_bosse_r1.0', [0, dt*1e12])[1]/(dt*1e12)*100:.0f} % du retard calculé.\n"
-             "   Résultat indépendant du maillage et de l'écart des jambes. Cause probable (à confirmer) : couplage P/N. Ne pas dimensionner un méandre par la seule longueur.")))
+             + "   " + verif + "\n   Ne pas dimensionner un méandre par la seule longueur.")))
 at.text(0, 1, txt, va='top', fontsize=8.8, bbox=dict(boxstyle='round', fc='#e9f5e9' if ok else '#fbe3e3', ec='grey'))
 fig.suptitle('Figure 9 - Méandre de HDMI_CLK_N (3 bosses de 0,504 mm) simulé en 3D', fontsize=13, weight='bold')
 plt.tight_layout(); plt.savefig(os.path.join(ICI, 'fig9_meandre.png'), dpi=140)
