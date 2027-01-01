@@ -1,6 +1,9 @@
-"""Figure 6 - Bilan du décalage P-N (skew intra-paire) des paires HDMI et CSI de l'INX-CTRL.
+"""Figure 6 - ESTIMATION du décalage P-N (skew intra-paire) des paires HDMI et CSI de l'INX-CTRL.
 
 Question : P et N arrivent-ils en même temps, en comptant la carte ET le boîtier du FPGA ?
+ATTENTION : la partie « pistes » utilise la règle (écart de longueur) × Tpd. La figure 10 (trajet réel de HDMI_CLK
+simulé en 3D) montre que cette règle SURESTIME le décalage d'une paire couplée (+17,7 ps estimés, +3,5 ps simulés).
+Cette figure sert d'ordre de grandeur et de majorant ; les valeurs simulées de trajet priment.
 Chaque contribution est CALCULÉE, rien n'est recopié à la main :
   1. Pistes : longueurs P et N lues dans le fichier PCB KiCad (segments par net), multipliées par le
      temps de propagation d'une piste seule AVEC vernis calculé par Elmer (coupe.py, pistes à 10 mm).
@@ -83,7 +86,7 @@ def bilan(groupe, avec_esd):
 print(f"Elmer : Tpd piste seule avec vernis = {tpd:.4f} ps/mm ; Zodd = {zodd:.3f} ohm ; ESD Zodd·ΔC/2 = {esd:.2f} ps")
 H, C = bilan(HDMI, True), bilan(CSI, False)
 
-fig = plt.figure(figsize=(13, 10)); gs = fig.add_gridspec(3, 2, height_ratios=[3, 3, 1.25])
+fig = plt.figure(figsize=(13, 10)); gs = fig.add_gridspec(3, 2, height_ratios=[3, 3, 1.45])
 ax = [[fig.add_subplot(gs[i, j]) for j in (0, 1)] for i in (0, 1)]; at = fig.add_subplot(gs[2, :]); at.axis('off')
 for k, (R, lim, titre, lab_lim) in enumerate(((H, lim_h, 'HDMI', f'limite 0,15 Tbit = {lim_h:.0f} ps'),
                                               (C, bud_c, 'CSI', f'budget INX-CTRL UI/150 = {bud_c:.1f} ps'))):
@@ -106,10 +109,11 @@ ph = max(H, key=lambda r_: r_['tot']); pc = max(C, key=lambda r_: r_['tot'])
 txt = (f"RÉSULTATS : Tpd = {tpd:.3f} ps/mm (Elmer, piste seule avec vernis) ; ESD : {zodd:.2f} Ω × 0,07 pF / 2 = {esd:.2f} ps ; boîtier : IBIS Vivado\n"
        f"  • HDMI : pire paire {ph['nom']} = {ph['tot']:.1f} ps = {ph['tot']/lim_h*100:.1f} % de {lim_h:.0f} ps ; mode commun au pire {max(r_['scd'] for r_ in H):.1f} dB à 1 GHz\n"
        f"  • CSI : pire paire {pc['nom']} = {pc['tot']:.1f} ps = {pc['tot']/bud_c*100:.0f} % du budget INX-CTRL ({bud_c:.1f} ps) et {pc['tot']/lim_c*100:.0f} % de la liaison ({lim_c:.1f} ps)\n"
+       f"  • ATTENTION : « pistes » = règle longueur × Tpd, qui surestime (fig. 10 : HDMI_CLK +17,7 ps estimés, +3,5 ps simulés) - ordre de grandeur, pas mesure\n"
        f"CRITÈRES : HDMI < 0,15 Tbit (HDMI 1.4 TP1, {a.debit_hdmi/1e6:g} Mbit/s) ; CSI < UI/150 (1/3 de UI/50, choisi), {a.debit_csi/1e6:g} Mbit/s par voie (AR0144)\n"
        f"CONCLUSION : {'RÉUSSI' if ok else 'ÉCHEC'} - "
        + ("toutes les paires sont sous leur limite ; les écarts restants sont au niveau du plancher de l'ESD (HDMI) ou sous la moitié du budget (CSI)."
           if ok else "au moins une paire dépasse sa limite : corriger sa longueur en comptant le boîtier."))
 at.text(0, 1, txt, va='top', fontsize=9.3, bbox=dict(boxstyle='round', fc='#e9f5e9' if ok else '#fbe3e3', ec='grey'))
-fig.suptitle('Figure 6 - Skew intra-paire HDMI et CSI (pistes + boîtier FPGA + ESD)', fontsize=13, weight='bold')
+fig.suptitle('Figure 6 - Skew intra-paire HDMI et CSI : ESTIMATION (règle longueur × Tpd + boîtier + ESD)', fontsize=13, weight='bold')
 plt.tight_layout(); plt.savefig(os.path.join(ICI, 'fig6_skew.png'), dpi=140); print('Figure : fig6_skew.png')
